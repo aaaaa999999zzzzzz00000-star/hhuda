@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>نظام مراقبة البيئة الجامعية</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #2e8b57;
+    }
+    .sensor {
+      font-size: 20px;
+      margin: 10px 0;
+      padding: 10px;
+      border: 2px solid #2e8b57;
+      border-radius: 8px;
+      display: inline-block;
+      width: 250px;
+    }
+    .high {
+      color: red;
+      font-weight: bold;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      background-color: #2e8b57;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #246b45;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>نظام مراقبة البيئة الجامعية 🌿</h1>
+
+  <div class="sensor" id="temperature">درجة الحرارة: 25°C</div>
+  <div class="sensor" id="humidity">نسبة الرطوبة: 60%</div>
+  <div class="sensor" id="airQuality">جودة الهواء: جيدة</div>
+
+  <br>
+  <button onclick="updateData()">تحديث البيانات</button>
+
+  <script>
+    function updateData() {
+      // محاكاة البيانات الجديدة
+      let temp = Math.floor(Math.random() * 40); // 0-39°C
+      let hum = Math.floor(Math.random() * 100); // 0-99%
+      let air = ["جيدة", "متوسطة", "ضعيفة"];
+      let airIndex = Math.floor(Math.random() * air.length);
+
+      // تحديث HTML
+      let tempEl = document.getElementById("temperature");
+      let humEl = document.getElementById("humidity");
+      let airEl = document.getElementById("airQuality");
+
+      tempEl.textContent = "درجة الحرارة: " + temp + "°C";
+      humEl.textContent = "نسبة الرطوبة: " + hum + "%";
+      airEl.textContent = "جودة الهواء: " + air[airIndex];
+
+      // تغيير اللون إذا القيم عالية
+      if (temp > 35) tempEl.classList.add("high"); else tempEl.classList.remove("high");
+      if (hum > 80) humEl.classList.add("high"); else humEl.classList.remove("high");
+      if (air[airIndex] === "ضعيفة") airEl.classList.add("high"); else airEl.classList.remove("high");
+    }
+  </script>
+
+</body>
+</html>
